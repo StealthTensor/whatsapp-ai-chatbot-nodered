@@ -1,50 +1,24 @@
-# WhatsApp AI Chatbot for Node-RED
+# WhatsApp AI chatbot for Node-RED
 
-A tired developer’s shortcut: use this Node-RED flow to get a WhatsApp bot that actually replies with AI and ignores random numbers.
+A Node-RED function that answers WhatsApp messages from an allowed list of numbers with a Llama model on OpenRouter.
 
-## Features
+**State: incomplete.** [`flows.json`](flows.json) holds only the first function node. The WhatsApp, HTTP request and reply nodes in the picture are not in it, so you have to add and wire them yourself.
 
-- **E.164 phone whitelist** so you don’t get spammed.
-- Extracts text from most WhatsApp message shapes.
-- Pipes everything to Meta’s Llama 3 via OpenRouter, gets a reply.
-- Droppable function node for all configuration: allowed numbers, API key, system prompt.
-- Debug node included to see what’s breaking (it will, sometimes).
+<p align="center"><img src="assets/image.png" width="820" alt="Node-RED editor showing WhatsApp input, a filter function, an OpenRouter request, a reply function and WhatsApp output"></p>
+<sub>The full flow as it looked in the editor. The WhatsApp nodes show "Connecting".</sub>
 
-## Quick Setup
+## What the function does
 
-1. Import `flows.json` into Node-RED.
-2. Edit the function node:  
-   Replace `allowedNumbers` with your phone numbers.
-3. Swap the API key with yours (don’t use the sample key!).
-4. Deploy and WhatsApp your bot from an allowed number.
+- Drops messages from numbers that are not in `allowedNumbers`.
+- Takes the text from the incoming message.
+- Builds a request for `meta-llama/llama-3.3-8b-instruct:free` with a short system prompt.
 
----
+## Use it
 
-## Visual Flow
+Import `flows.json`, put your number in `allowedNumbers`, and replace `YOUR_API_KEY_HERE` with your OpenRouter key.
 
+I ran the function in Node with made-up messages: an allowed number produced a request and another number was dropped. Nothing was sent to WhatsApp or OpenRouter, and I did not check that the model is still offered.
 
+## Licence
 
-![Node-RED WhatsApp Flow](assets/image.png)
-
----
-
-## How It Works (explain like I’m five)
-
-- Message comes from WhatsApp → Node-RED gets it
-- If your number matches the allowed list, it sends your text to the AI
-- Gets a reply and sends it back on WhatsApp
-- If not, it ignores you.  
-- Check the debug node when things go wrong
-
-## Security Tip
-
-Don’t commit your real API key.  
-Don’t accept messages from everyone, unless you’re bored.
-
-## License
-
-MIT. Do what you want, but don’t blame me if it breaks.
-
----
-
-Happy automating!
+[MIT](LICENSE)
